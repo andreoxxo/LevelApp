@@ -1,0 +1,25 @@
+# Dependencias
+node_modules/
+
+# Expo
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# Nativo (se generan con prebuild cuando exportemos a iOS/Android)
+ios/
+android/
+
+# Entorno — nunca subir .env
+.env
+.env*.local
+
+# Supabase CLI
+supabase/.temp/
+supabase/.branches/
+
+# Varios
+.DS_Store
+*.log
+coverage/

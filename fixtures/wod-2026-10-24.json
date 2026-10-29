@@ -1,0 +1,220 @@
+{
+  "$comment": "WOD real del sábado 24 oct 2026 (pwr:training). En fixtures, exercise_id es el SLUG del ejercicio; el importador (scripts/import-fixture.ts) lo cambia por el uuid de la tabla exercises.",
+  "schemaVersion": 1,
+  "name": "PWR training — sábado 24 oct",
+  "date": "2026-10-24",
+  "program": "pwr:training",
+  "blocks": [
+    {
+      "id": "blk-a",
+      "category": "movilidad_calentamiento",
+      "name": "Movilidad articular",
+      "mode": "individual",
+      "parts": [
+        {
+          "id": "a-1",
+          "params": { "mechanic": "free" },
+          "rounds": [
+            {
+              "id": "a-1-r1",
+              "items": [
+                {
+                  "id": "a-mov",
+                  "movement": { "type": "exercise", "exercise_id": "movilidad-articular", "exercise_name": "Movilidad articular" },
+                  "rx": { "notes": "Guiada por el coach" }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "blk-b",
+      "category": "movilidad_calentamiento",
+      "name": "PWR abs + calentamiento",
+      "duration_s": 960,
+      "mode": "individual",
+      "notes": "Tabata (4/4): 4 sets de Tabata de 4 min. En cada set se alternan jumping jacks y el ejercicio de la ronda.",
+      "parts": [
+        {
+          "id": "b-1",
+          "label": "Tabata 4/4",
+          "params": { "mechanic": "tabata", "work_s": 20, "rest_s": 10, "rounds": 8, "sets": 4 },
+          "rounds": [
+            {
+              "id": "b-1-s1",
+              "label": "R1",
+              "items": [
+                { "id": "b-jj-1", "movement": { "type": "exercise", "exercise_id": "jumping-jacks", "exercise_name": "Jumping jacks" }, "rx": {} },
+                { "id": "b-sdl", "movement": { "type": "exercise", "exercise_id": "snatch-deadlift", "exercise_name": "Snatch deadlift" }, "rx": {} }
+              ]
+            },
+            {
+              "id": "b-1-s2",
+              "label": "R2",
+              "items": [
+                { "id": "b-jj-2", "movement": { "type": "exercise", "exercise_id": "jumping-jacks", "exercise_name": "Jumping jacks" }, "rx": {} },
+                { "id": "b-shp", "movement": { "type": "exercise", "exercise_id": "snatch-high-pull", "exercise_name": "Snatch high pull" }, "rx": {} }
+              ]
+            },
+            {
+              "id": "b-1-s3",
+              "label": "R3",
+              "items": [
+                { "id": "b-jj-3", "movement": { "type": "exercise", "exercise_id": "jumping-jacks", "exercise_name": "Jumping jacks" }, "rx": {} },
+                { "id": "b-hms", "movement": { "type": "exercise", "exercise_id": "hang-muscle-snatch", "exercise_name": "Hang muscle snatch" }, "rx": {} }
+              ]
+            },
+            {
+              "id": "b-1-s4",
+              "label": "R4",
+              "items": [
+                { "id": "b-jj-4", "movement": { "type": "exercise", "exercise_id": "jumping-jacks", "exercise_name": "Jumping jacks" }, "rx": {} },
+                { "id": "b-ps", "movement": { "type": "exercise", "exercise_id": "power-snatch", "exercise_name": "Power snatch" }, "rx": {} }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "blk-c",
+      "category": "quema_grasa",
+      "name": "Quema de grasa y definición",
+      "duration_s": 1800,
+      "cap_s": 1800,
+      "mode": "pairs",
+      "notes": "En parejas, por mitades; trabaja uno a la vez. Lo más rápido posible.",
+      "parts": [
+        {
+          "id": "c-1",
+          "label": "Chipper",
+          "params": { "mechanic": "chipper", "remaining": true },
+          "rounds": [
+            {
+              "id": "c-1-t1",
+              "label": "Entrada",
+              "items": [
+                {
+                  "id": "c-du",
+                  "movement": { "type": "exercise", "exercise_id": "double-unders", "exercise_name": "Double unders" },
+                  "rx": { "reps": 300, "count": "total" },
+                  "alternatives": [
+                    { "movement": { "type": "exercise", "exercise_id": "single-unders", "exercise_name": "Single unders" }, "rx": { "reps": 600, "count": "total" } }
+                  ],
+                  "partner": { "mode": "split" }
+                }
+              ]
+            },
+            {
+              "id": "c-1-t2",
+              "label": "Clean complex",
+              "items": [
+                {
+                  "id": "c-complex",
+                  "movement": {
+                    "type": "complex",
+                    "name": "Clean complex",
+                    "components": [
+                      { "type": "exercise", "exercise_id": "hang-power-clean", "exercise_name": "Hang power clean", "reps": 3 },
+                      { "type": "exercise", "exercise_id": "front-squat", "exercise_name": "Front squat", "reps": 2 },
+                      { "type": "exercise", "exercise_id": "power-clean", "exercise_name": "Power clean", "reps": 1 }
+                    ]
+                  },
+                  "rx": { "reps": 30, "count": "total", "implement": "barra" },
+                  "partner": { "mode": "split" }
+                }
+              ]
+            },
+            {
+              "id": "c-1-t3",
+              "label": "Carrera",
+              "items": [
+                {
+                  "id": "c-run",
+                  "movement": { "type": "exercise", "exercise_id": "run", "exercise_name": "Run" },
+                  "rx": { "meters": 1000 },
+                  "partner": { "mode": "together" }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "c-2",
+          "label": "AMRAP en el tiempo restante",
+          "params": { "mechanic": "amrap", "remaining": true },
+          "rounds": [
+            {
+              "id": "c-2-r",
+              "items": [
+                { "id": "c-chin", "movement": { "type": "exercise", "exercise_id": "chin-up", "exercise_name": "Chin up" }, "rx": { "reps": 20, "count": "total" }, "partner": { "mode": "split" } },
+                { "id": "c-thr", "movement": { "type": "exercise", "exercise_id": "thruster", "exercise_name": "Thruster" }, "rx": { "reps": 20, "count": "total", "implement": "barra" }, "partner": { "mode": "split" } },
+                { "id": "c-inch", "movement": { "type": "exercise", "exercise_id": "inch-worm", "exercise_name": "Inch worm" }, "rx": { "reps": 10, "count": "total" }, "partner": { "mode": "split" } },
+                {
+                  "id": "c-shpc",
+                  "movement": { "type": "exercise", "exercise_id": "hang-power-clean", "exercise_name": "Hang power clean" },
+                  "rx": { "reps": 10, "count": "total" },
+                  "partner": { "mode": "roles", "roles": { "p1": "5 con barra", "p2": "5 con mancuerna", "rotate": true } }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "levels": {
+        "sta": {
+          "notes": "Fast burpees con apoyo; 20 complex con balón; 500 m de remo; supinated ring rows",
+          "substitutions": {
+            "c-complex": { "movement": { "type": "exercise", "exercise_id": "ball-clean", "exercise_name": "Ball clean" }, "rx": { "reps": 20, "count": "total" } },
+            "c-run": { "movement": { "type": "exercise", "exercise_id": "row", "exercise_name": "Row" }, "rx": { "meters": 500 } },
+            "c-chin": { "movement": { "type": "exercise", "exercise_id": "supinated-ring-row", "exercise_name": "Supinated ring row" } }
+          }
+        },
+        "fun": {
+          "barbell": { "m": 45, "f": 35, "unit": "lb" },
+          "dumbbell": { "m": 10, "f": 5, "unit": "kg" },
+          "meters": { "c-run": 600 },
+          "substitutions": {
+            "c-chin": { "movement": { "type": "exercise", "exercise_id": "supinated-ring-row", "exercise_name": "Supinated ring row" } }
+          },
+          "notes": "4 fast burpees"
+        },
+        "fit": {
+          "barbell": { "m": 115, "f": 65, "unit": "lb" },
+          "weights": { "c-thr": { "m": 75, "f": 55, "unit": "lb" } },
+          "dumbbell": { "m": 15, "f": 10, "unit": "kg" },
+          "notes": "Por confirmar: asignación de 115/65 y 75/55 a cada ejercicio"
+        },
+        "eli": {
+          "barbell": { "m": 135, "f": 85, "unit": "lb" },
+          "weights": { "c-thr": { "m": 95, "f": 65, "unit": "lb" } },
+          "dumbbell": { "m": 20, "f": 15, "unit": "kg" },
+          "notes": "12 bar muscle ups; 6 wall walks"
+        }
+      }
+    },
+    {
+      "id": "blk-d",
+      "category": "estiramiento",
+      "name": "Estiramiento y respiración",
+      "duration_s": 300,
+      "mode": "individual",
+      "parts": [
+        {
+          "id": "d-1",
+          "params": { "mechanic": "free", "duration_s": 300 },
+          "rounds": [
+            {
+              "id": "d-1-r1",
+              "items": [
+                { "id": "d-resp", "movement": { "type": "exercise", "exercise_id": "respiracion-diafragmatica", "exercise_name": "Respiración diafragmática" }, "rx": {} }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
