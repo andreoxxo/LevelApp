@@ -72,7 +72,7 @@ Cada ítem del documento referencia un ejercicio por `exercise_id` (de la tabla 
 
 ### 4.1 Compilación a línea de tiempo
 
-`compile(wod, level, sex) → Timeline` convierte el árbol en una lista plana de **pasos**:
+`compile(wod, level, sex, catalog) → Timeline` convierte el árbol en una lista plana de **pasos** (`catalog`: `uses_barbell` e implemento de cada ejercicio, para resolver pesos). Implementación y tipos completos en `src/engine/compile.ts` y `src/engine/types.ts`:
 
 ```ts
 type Step = {
@@ -92,7 +92,10 @@ Reglas:
 - Tabata, intervalos, EMOM y estaciones generan un paso por intervalo con duración fija.
 - AMRAP genera un paso con duración `duration_s`, o el tiempo restante del cap si `remaining: true` (se resuelve en ejecución, ver 4.2).
 - For Time y chipper generan un paso `open` por tramo, todos con el mismo `capGroupId`.
-- Antes de cada parte con tiempo se inserta una cuenta regresiva de 3 s (`countdown`).
+- Antes de cada **bloque** se inserta una cuenta regresiva de 10 s (`countdown`, RF-62). Las partes siguientes del bloque arrancan sin cuenta; los pitidos 3-2-1 antes de cada intervalo de trabajo son avisos dentro del descanso, no pasos aparte.
+- Entre bloques se inserta un paso `transition`: dura `block.rest_after_s` si el coach definió una pausa (RF-32) o es abierto («Empezar bloque X») si no (RF-62a).
+- El time cap de un bloque empieza al terminar su cuenta regresiva (RF-62b): todos los pasos de las partes del bloque comparten su `capGroupId`.
+- Tabata con varios ítems en un set: un ítem por intervalo de trabajo, en ciclo (RF-62c).
 - Un bloque sin partes genera un paso `free` con su tiempo asignado o `open`.
 
 ### 4.2 Reloj basado en marcas de tiempo

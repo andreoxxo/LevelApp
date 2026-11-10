@@ -79,11 +79,12 @@ Una misma cuenta puede ser coach y atleta. En la PoC el rol coach se asigna con 
 - **RF-24** Cada parte tiene rondas o tramos con ítems ordenados. Un ítem es un ejercicio o un complex.
 - **RF-25** La prescripción de un ítem admite: repeticiones (número o lista por ronda, p. ej. 10-8-6-4-4), segundos, metros, calorías, peso H/M con unidad, forma de contar («en total», «por pierna», «c/u»), alternativas («300 DU o 600 saltos sencillos») y notas.
 - **RF-26** Un bloque puede ser individual o en parejas. En parejas, cada ítem indica el modo: repartido (uno a la vez), simultáneo (juntos), sincronizado o roles p1/p2; y opcionalmente qué hace quien espera (p. ej., wall sit).
-- **RF-27** Cada bloque puede definir ajustes por nivel: peso H/M para los ejercicios con barra del bloque (el mismo para todos salvo excepción por ejercicio), peso de mancuerna, distancia, factor de volumen («todo a la mitad»), sustitución de ejercicio y notas libres.
+- **RF-27** Cada bloque puede definir ajustes por nivel: peso H/M de cada ejercicio con carga, peso de barra y de mancuerna del bloque como respaldo, distancia, factor de volumen («todo a la mitad»), sustitución de ejercicio y notas libres. El peso varía por nivel y por ejercicio dentro del bloque (p. ej., thruster con barra liviana porque son muchas reps; complex con barra pesada porque son pocas). *(Aclarado el 9 nov 2026.)*
 - **RF-28** El sistema calcula y muestra la duración total del WOD a medida que se editan los bloques (suma de tiempos asignados; los bloques sin tiempo cuentan 0 y se marcan).
 - **RF-29** El coach guarda el WOD como borrador o lo publica.
 - **RF-30** El coach duplica un WOD existente para crear uno nuevo.
 - **RF-31** El coach puede agregar o quitar accesorios a mano en un WOD.
+- **RF-32** El coach puede agregar una pausa con tiempo definido al terminar un bloque, antes del siguiente. *(9 nov 2026.)*
 
 ### 4.4 Compartir
 - **RF-40** Al publicar, el WOD obtiene un enlace abierto (`/w/{slug}`).
@@ -97,7 +98,10 @@ Una misma cuenta puede ser coach y atleta. En la PoC el rol coach se asigna con 
 ### 4.6 Ejecución guiada (atleta, móvil)
 - **RF-60** Al pulsar **Iniciar**, la app recorre bloques, partes, rondas e intervalos en orden.
 - **RF-61** La pantalla muestra siempre: bloque y categoría actual, ejercicio(s) actuales con su prescripción resuelta, tiempo transcurrido y tiempo restante del intervalo o del tope, y lo que viene después.
-- **RF-62** En cada cambio de intervalo, ejercicio o bloque, la app emite señal sonora, vibración (si existe) y un cambio visual. Cuenta regresiva 3-2-1 antes de cada intervalo de trabajo.
+- **RF-62** En cada cambio de intervalo, ejercicio o bloque, la app emite señal sonora, vibración (si existe) y un cambio visual. Antes de cada bloque hay una cuenta regresiva de 10 s; dentro del bloque, pitidos 3-2-1 antes de cada intervalo de trabajo. *(10 s aclarado el 9 nov 2026.)*
+- **RF-62a** Entre bloques: si el coach definió una pausa (RF-32), corre ese tiempo; si no, la app muestra «Siguiente: bloque X» y espera a que el atleta pulse **Empezar bloque X**. Luego sigue la cuenta regresiva de 10 s. *(9 nov 2026.)*
+- **RF-62b** El time cap de un bloque empieza a contar al terminar su cuenta regresiva de 10 s. *(9 nov 2026.)*
+- **RF-62c** Tabata con dos ejercicios por set: se alternan por intervalo de trabajo (1.º, 3.º, 5.º, 7.º el primero; 2.º, 4.º, 6.º, 8.º el segundo). *(9 nov 2026.)*
 - **RF-63** En partes con time cap, el atleta pulsa **Terminé** si acaba antes y el tiempo queda registrado; si no, la parte se cierra sola al llegar al tope.
 - **RF-64** Una parte en modo «tiempo restante» dura lo que sobra del tope del bloque.
 - **RF-65** El atleta puede pausar y reanudar, saltar al siguiente bloque y salir (con confirmación).
@@ -162,7 +166,8 @@ La escalera (10-8-6-4-4, 50-40-30-20-10) **no es una mecánica**: es una lista d
 - En parejas: ¿la app sugiere solo compañeros del mismo nivel o lo exige? ¿Temporizador compartido o individual?
 - Viabilidad del login con Instagram para cuentas personales.
 - (M0) Al primer inicio el perfil queda con sexo sin definir y nivel `fun` (valor por defecto de la migración). ¿Se obliga a completar el perfil antes de usar la app? La PoC solo muestra un aviso en el inicio.
-- (M1) Tabata del bloque B: cada set tiene dos ítems (jumping jacks + ejercicio de la ronda). ¿Se alternan por intervalo (impares JJ, pares el ejercicio)?
-- (M1) Complex: no tiene `exercise_id` propio. ¿Usa el peso de barra del nivel si algún componente usa barra, o según `rx.implement`?
+- (M1) Tras una pausa definida por el coach (RF-32), la PoC arranca sola la cuenta regresiva del siguiente bloque. ¿Correcto, o también debe esperar a «Empezar bloque X»?
+- (M1) La duración total (RF-28) suma solo los bloques; las pausas entre bloques se informan aparte. ¿Deben sumarse al total?
+- (M1) En `intervals` y `emom`, cada intervalo muestra todos los ítems de su ronda; solo el Tabata alterna un ítem por intervalo (RF-62c). ¿Correcto?
 - (M1) Ítem `c-shpc` en roles («5 con barra / 5 con mancuerna»): ¿qué peso se muestra a cada rol?
 - (M1) Notas de nivel que nombran ejercicios fuera del WOD («4 fast burpees», «12 bar muscle ups; 6 wall walks»): hoy son solo texto y no entran en la lista de accesorios.

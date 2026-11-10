@@ -39,7 +39,8 @@ Ejemplo completo: `fixtures/wod-2026-10-24.json`.
 
 Para un ítem, nivel `L` y sexo `S`:
 1. Si `levels[L].substitutions[item.id]` existe, se usa ese movimiento (y su `rx`, mezclada sobre la original).
-2. Peso: `rx.weight` → `levels[L].weights[item.id]` → `levels[L].barbell` si el ejercicio usa barra → `levels[L].dumbbell` o `kettlebell` según el implemento. Se toma `m` o `f` según `S`.
+2. Peso (el peso varía por nivel y por ejercicio, RF-27): `levels[L].weights[item.id]` → `rx.weight` (de la sustitución si la hay, si no la del ítem) → respaldo del bloque según el implemento: `levels[L].barbell`, `dumbbell` o `kettlebell`. Se toma `m` o `f` según `S`.
+   - Implemento: primero `rx.implement` si nombra uno solo («barra», «mancuerna», «kettlebell»); si no, el del ejercicio (`exercises.uses_barbell`, o `implement` que empieza por «Mancuerna»/«Kettlebell»). Un complex usa barra si algún componente la usa.
 3. Metros y reps: `levels[L].meters[item.id]`, `levels[L].reps[item.id]`.
 4. `volume_factor` multiplica reps y metros (redondeo hacia arriba).
 

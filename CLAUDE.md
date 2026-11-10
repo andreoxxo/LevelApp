@@ -18,6 +18,7 @@ Expo SDK 58 + Expo Router + TypeScript strict · NativeWind · TanStack Query ·
 - `npm test` — tests (Jest)
 - `npx tsc --noEmit` — chequeo de tipos
 - `python3 tools/gen_seed.py` — regenera `supabase/seed.sql` desde la biblioteca de ejercicios
+- `npm run import:fixture -- fixtures/wod-2026-10-24.json --author <correo>` — publica un fixture (`--dry-run` solo valida)
 - `supabase db push` — aplica migraciones
 - `npx expo export --platform web` — build de producción
 

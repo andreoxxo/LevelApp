@@ -119,9 +119,13 @@ export type Part = {
   rounds: Round[];
 };
 
-/** Ajustes por nivel definidos a nivel de bloque. */
+/**
+ * Ajustes por nivel definidos a nivel de bloque.
+ * El peso depende del nivel y del ejercicio (thruster liviano por muchas reps, complex pesado):
+ * `weights[item_id]` manda; `barbell`/`dumbbell`/`kettlebell` son el respaldo del bloque.
+ */
 export type LevelAdjust = {
-  barbell?: WeightMF; // aplica a todos los ejercicios con barra del bloque
+  barbell?: WeightMF; // respaldo para los ejercicios con barra del bloque sin peso propio
   dumbbell?: WeightMF;
   kettlebell?: WeightMF;
   /** Factor de volumen: 0.5 = «todo a la mitad». */
@@ -145,6 +149,11 @@ export type Block = {
   duration_s?: number;
   /** Tope de tiempo del bloque; las partes con `remaining` usan lo que sobre. */
   cap_s?: number;
+  /**
+   * Pausa que el coach agrega al terminar este bloque, antes del siguiente (RF-32).
+   * Si falta, la ejecución espera a que el atleta pulse «Empezar bloque X».
+   */
+  rest_after_s?: number;
   mode: 'individual' | 'pairs';
   parts: Part[];
   levels?: Partial<Record<Level, LevelAdjust>>;
