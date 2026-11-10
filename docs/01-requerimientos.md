@@ -60,8 +60,8 @@ Una misma cuenta puede ser coach y atleta. En la PoC el rol coach se asigna con 
 ## 4. Requerimientos funcionales
 
 ### 4.1 Autenticación y perfil
-- **RF-01** El usuario inicia sesión con Google.
-- **RF-02** Al primer inicio se crea un perfil con nombre, foto, sexo (H/M, para elegir el peso prescrito) y nivel por defecto.
+- **RF-01** El usuario crea su cuenta e inicia sesión con correo y contraseña. El inicio con Google se muestra solo cuando el proveedor está activo en Supabase. *(Correo y contraseña agregados el 9 nov 2026.)*
+- **RF-02** Al primer inicio se crea un perfil con nombre, foto, sexo (H/M, para elegir el peso prescrito) y nivel por defecto. Con correo y contraseña, el nombre se pide al crear la cuenta y no hay foto.
 - **RF-03** El usuario puede editar su nombre, sexo y nivel por defecto.
 - **RF-04** El perfil indica si el usuario es coach (`is_coach`). En la PoC se fija a mano en la base de datos.
 
@@ -167,6 +167,8 @@ La escalera (10-8-6-4-4, 50-40-30-20-10) **no es una mecánica**: es una lista d
 - Viabilidad del login con Instagram para cuentas personales.
 - (M0) Al primer inicio el perfil queda con sexo sin definir y nivel `fun` (valor por defecto de la migración). ¿Se obliga a completar el perfil antes de usar la app? La PoC solo muestra un aviso en el inicio.
 - (M1) Tras una pausa definida por el coach (RF-32), la PoC arranca sola la cuenta regresiva del siguiente bloque. ¿Correcto, o también debe esperar a «Empezar bloque X»?
+- (Auth) ¿Hace falta «Olvidé mi contraseña»? No está en la PoC; hoy se restablece a mano desde el panel de Supabase.
+- (Auth) Confirmación por correo: el correo integrado de Supabase tiene un límite bajo de envíos y el enlace debe abrirse en el mismo navegador donde se creó la cuenta (flujo PKCE). Para la PoC se sugiere desactivar «Confirm email» en Supabase.
 - (M1) La duración total (RF-28) suma solo los bloques; las pausas entre bloques se informan aparte. ¿Deben sumarse al total?
 - (M1) En `intervals` y `emom`, cada intervalo muestra todos los ítems de su ronda; solo el Tabata alterna un ítem por intervalo (RF-62c). ¿Correcto?
 - (M1) Ítem `c-shpc` en roles («5 con barra / 5 con mancuerna»): ¿qué peso se muestra a cada rol?

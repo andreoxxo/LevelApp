@@ -125,7 +125,9 @@ El estado se persiste en almacenamiento local en cada cambio de paso para sobrev
 ## 5. Autenticación
 
 - Supabase Auth con Google (OAuth). En web: `signInWithOAuth({ provider: 'google', options: { redirectTo: <origin>/auth/callback } })`.
-- Trigger `on_auth_user_created` crea la fila en `profiles` con nombre y foto de Google.
+- Correo y contraseña (principal): `signUp({ email, password, options: { data: { full_name }, emailRedirectTo: <origin>/auth/callback } })` y `signInWithPassword`. Si «Confirm email» está activo, el enlace del correo vuelve a `/auth/callback?code=…` y se canjea igual que el de Google.
+- El botón de Google solo aparece si `/auth/v1/settings` lo reporta activo.
+- Trigger `on_auth_user_created` crea la fila en `profiles` con el nombre (`full_name`) y, con Google, la foto.
 - Para nativo (después): `expo-auth-session` + `expo-web-browser` con el esquema de la app.
 
 ## 6. Variables de entorno

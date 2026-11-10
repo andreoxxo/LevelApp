@@ -1,17 +1,18 @@
 import '../global.css';
 
 import { QueryClientProvider } from '@tanstack/react-query';
-import { Redirect, Stack, usePathname, useSegments } from 'expo-router';
+import { Redirect, Stack, useGlobalSearchParams, usePathname, useSegments } from 'expo-router';
 import { ActivityIndicator, View } from 'react-native';
 
 import { AuthProvider, useAuth } from '@/features/auth/AuthProvider';
-import { isPublicRoute } from '@/features/auth/routes';
+import { isPublicRoute, safeNext } from '@/features/auth/routes';
 import { queryClient } from '@/lib/queryClient';
 
 function AuthGate() {
   const { session, loading } = useAuth();
   const segments = useSegments();
   const pathname = usePathname();
+  const { next } = useGlobalSearchParams<{ next?: string }>();
   const first = segments[0];
 
   if (loading) {
@@ -25,7 +26,7 @@ function AuthGate() {
     return <Redirect href={{ pathname: '/login', params: { next: pathname } }} />;
   }
   if (session && first === 'login') {
-    return <Redirect href="/" />;
+    return <Redirect href={safeNext(next) as '/'} />;
   }
   return <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: '#09090b' } }} />;
 }
