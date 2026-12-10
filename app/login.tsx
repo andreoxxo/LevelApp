@@ -10,6 +10,7 @@ import { useAuthSettings } from '@/lib/authSettings';
 import { missingEnv } from '@/lib/env';
 import { supabase } from '@/lib/supabase';
 import { PASSWORD_MIN, signInSchema, signUpSchema } from '@/schemas/auth';
+import { colors } from '@/theme/tokens';
 
 type Mode = 'signin' | 'signup';
 
@@ -86,16 +87,16 @@ export default function Login() {
   };
 
   return (
-    <View className="flex-1 items-center justify-center bg-zinc-950 px-6">
+    <View className="flex-1 items-center justify-center bg-primate-bg px-5">
       <View className="w-full max-w-sm gap-6">
         <View className="gap-2">
-          <Text className="text-4xl font-black text-lime-400">WOD Builder</Text>
-          <Text className="text-base text-zinc-400">Arma tu WOD y ejecútalo guiado por el temporizador.</Text>
+          <Text className="font-display text-4xl font-extrabold tracking-widest text-primate-yellow">PRIMATE</Text>
+          <Text className="font-sans text-base text-primate-secondary">Arma tu WOD y ejecútalo guiado por el temporizador.</Text>
         </View>
 
         {missingEnv.length > 0 && (
-          <View className="rounded-lg border border-amber-500/40 bg-amber-500/10 p-3">
-            <Text className="text-sm text-amber-300">
+          <View className="rounded-card border border-primate-warning/40 bg-primate-warning/10 p-3">
+            <Text className="font-sans text-sm text-primate-warning">
               Falta configurar en .env: {missingEnv.join(', ')}. Copia .env.example y reinicia el servidor.
             </Text>
           </View>
@@ -129,17 +130,17 @@ export default function Login() {
           />
         </View>
 
-        {error && <Text className="text-sm text-red-400">{error}</Text>}
-        {notice && <Text className="text-sm text-lime-300">{notice}</Text>}
+        {error && <Text className="font-sans text-sm text-primate-error">{error}</Text>}
+        {notice && <Text className="font-sans text-sm text-primate-success">{notice}</Text>}
 
         <Pressable
           accessibilityRole="button"
           onPress={submit}
           disabled={busy}
-          className="flex-row items-center justify-center gap-3 rounded-xl bg-lime-400 py-4 active:opacity-80 disabled:opacity-60"
+          className="min-h-12 flex-row items-center justify-center gap-3 rounded-control bg-primate-yellow px-5 py-4 active:bg-primate-yellow-hover disabled:opacity-40"
         >
-          {busy ? <ActivityIndicator color="#09090b" /> : null}
-          <Text className="text-base font-bold text-zinc-950">{mode === 'signin' ? 'Entrar' : 'Crear cuenta'}</Text>
+          {busy ? <ActivityIndicator color={colors["on-yellow"]} /> : null}
+          <Text className="font-sans text-sm font-bold uppercase tracking-wider text-primate-on-yellow">{mode === 'signin' ? 'Entrar' : 'Crear cuenta'}</Text>
         </Pressable>
 
         {settings.data?.external.google && (
@@ -147,9 +148,9 @@ export default function Login() {
             accessibilityRole="button"
             onPress={signInWithGoogle}
             disabled={busy}
-            className="items-center rounded-xl bg-white py-4 active:opacity-80 disabled:opacity-60"
+            className="min-h-12 items-center rounded-control bg-primate-white px-5 py-4 active:opacity-80 disabled:opacity-40"
           >
-            <Text className="text-base font-semibold text-zinc-900">Continuar con Google</Text>
+            <Text className="font-sans text-sm font-bold text-primate-bg">Continuar con Google</Text>
           </Pressable>
         )}
       </View>
@@ -160,14 +161,14 @@ export default function Login() {
 function Field({ label, hint, ...props }: TextInputProps & { label: string; hint?: string }) {
   return (
     <View className="gap-1">
-      <Text className="text-sm font-medium text-zinc-300">{label}</Text>
+      <Text className="font-sans text-sm font-medium text-primate-secondary">{label}</Text>
       <TextInput
         {...props}
         accessibilityLabel={label}
-        placeholderTextColor="#71717a"
-        className="rounded-lg border border-zinc-700 bg-zinc-900 px-4 py-3 text-base text-zinc-100"
+        placeholderTextColor={colors.muted}
+        className="rounded-control border border-primate-border-input bg-primate-surface px-4 py-3 font-sans text-base text-primate-text focus:border-primate-yellow"
       />
-      {hint && <Text className="text-xs text-zinc-500">{hint}</Text>}
+      {hint && <Text className="font-sans text-xs text-primate-secondary">{hint}</Text>}
     </View>
   );
 }

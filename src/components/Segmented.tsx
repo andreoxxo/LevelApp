@@ -22,12 +22,14 @@ export function Segmented<T extends string>({
             accessibilityRole="radio"
             accessibilityState={{ checked: selected }}
             onPress={() => onChange(option.value)}
-            className={`flex-1 items-center rounded-lg border px-3 py-3 ${
-              selected ? 'border-lime-400 bg-lime-400/15' : 'border-zinc-700 bg-zinc-900'
+            className={`min-h-11 flex-1 items-center justify-center rounded-chip border px-3 py-3 ${
+              selected ? 'border-primate-yellow bg-primate-yellow' : 'border-primate-border bg-primate-raised'
             }`}
           >
-            <Text className={`font-semibold ${selected ? 'text-lime-300' : 'text-zinc-200'}`}>{option.label}</Text>
-            {option.hint ? <Text className="text-xs text-zinc-500">{option.hint}</Text> : null}
+            <Text className={`font-sans font-bold tracking-wider ${selected ? 'text-primate-on-yellow' : 'text-primate-secondary'}`}>{option.label}</Text>
+            {option.hint ? (
+              <Text className={`font-sans text-xs ${selected ? 'text-primate-on-yellow' : 'text-primate-secondary'}`}>{option.hint}</Text>
+            ) : null}
           </Pressable>
         );
       })}

@@ -1,13 +1,13 @@
 {
   "expo": {
-    "name": "WOD Builder",
+    "name": "PRIMATE",
     "slug": "wod-builder",
     "scheme": "wodbuilder",
     "version": "1.0.0",
     "platforms": ["web"],
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "dark",
     "web": {
       "bundler": "metro",
       "output": "single",

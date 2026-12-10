@@ -7,6 +7,10 @@ import { ActivityIndicator, View } from 'react-native';
 import { AuthProvider, useAuth } from '@/features/auth/AuthProvider';
 import { isPublicRoute, safeNext } from '@/features/auth/routes';
 import { queryClient } from '@/lib/queryClient';
+import { colors } from '@/theme/tokens';
+import { loadBrandFonts } from '@/theme/webFonts';
+
+loadBrandFonts();
 
 function AuthGate() {
   const { session, loading } = useAuth();
@@ -17,8 +21,8 @@ function AuthGate() {
 
   if (loading) {
     return (
-      <View className="flex-1 items-center justify-center bg-zinc-950">
-        <ActivityIndicator color="#a3e635" />
+      <View className="flex-1 items-center justify-center bg-primate-bg">
+        <ActivityIndicator color={colors.yellow} />
       </View>
     );
   }
@@ -28,7 +32,7 @@ function AuthGate() {
   if (session && first === 'login') {
     return <Redirect href={safeNext(next) as '/'} />;
   }
-  return <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: '#09090b' } }} />;
+  return <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg } }} />;
 }
 
 export default function RootLayout() {

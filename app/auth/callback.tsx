@@ -3,6 +3,7 @@ import { ActivityIndicator, Text, View } from 'react-native';
 
 import { useAuth } from '@/features/auth/AuthProvider';
 import { safeNext } from '@/features/auth/routes';
+import { colors } from '@/theme/tokens';
 
 /**
  * Retorno de Google (web). El cliente de Supabase canjea el `?code=` por sí solo
@@ -16,11 +17,11 @@ export default function AuthCallback() {
 
   if (error_description || !loading) {
     return (
-      <View className="flex-1 items-center justify-center gap-4 bg-zinc-950 px-6">
-        <Text className="text-center text-base text-red-400">
+      <View className="flex-1 items-center justify-center gap-4 bg-primate-bg px-5">
+        <Text className="text-center font-sans text-base text-primate-error">
           No se pudo completar el inicio de sesión{error_description ? `: ${error_description}` : '.'}
         </Text>
-        <Link href="/login" className="text-base font-semibold text-lime-400">
+        <Link href="/login" className="font-sans text-base font-semibold text-primate-yellow">
           Volver a intentarlo
         </Link>
       </View>
@@ -28,9 +29,9 @@ export default function AuthCallback() {
   }
 
   return (
-    <View className="flex-1 items-center justify-center gap-3 bg-zinc-950">
-      <ActivityIndicator color="#a3e635" />
-      <Text className="text-zinc-400">Iniciando sesión…</Text>
+    <View className="flex-1 items-center justify-center gap-3 bg-primate-bg">
+      <ActivityIndicator color={colors.yellow} />
+      <Text className="font-sans text-primate-secondary">Iniciando sesión…</Text>
     </View>
   );
 }
