@@ -9,7 +9,7 @@ import { ConfirmSheet } from './ConfirmSheet';
 import { clockDisplay, phaseOf, primaryAction } from './display';
 import { formatClock, formatItem } from './format';
 import { PHASE_STYLES } from './phaseStyles';
-import { isAudioUnlocked, signalCue, unlockAudio } from './sounds';
+import { isAudioUnlocked, unlockAudio } from './sounds';
 import { useRunStore } from './store';
 import { useKeepAwakeWhile, useRunLoop } from './useRunLoop';
 
@@ -17,11 +17,12 @@ const TABULAR = { fontVariant: ['tabular-nums' as const] };
 
 /** Ejecución guiada (RF-60…69). Diseñada para celular en vertical. */
 export function RunnerView({ onExit }: { onExit: () => void }) {
-  const { run, view, flashing } = useRunLoop();
+  const { run, view, emit, flashing } = useRunLoop();
   const { done, skipBlock, pause, resume, exit } = useRunStore.getState();
   const [confirm, setConfirm] = useState<'exit' | 'skip' | null>(null);
   const [audioOn, setAudioOn] = useState(isAudioUnlocked);
-  const keptAwake = useKeepAwakeWhile(run?.clock.status === 'running');
+  // Encendida también en pausa: el atleta vuelve a la barra y la pantalla sigue ahí (RF-68).
+  const keptAwake = useKeepAwakeWhile(run !== null && run.clock.status !== 'finished');
 
   if (!run || !view) return null;
   const status = run.clock.status;
@@ -41,8 +42,8 @@ export function RunnerView({ onExit }: { onExit: () => void }) {
         <Pressable
           accessibilityRole="button"
           onPress={() => {
-            exit();
             onExit();
+            exit();
           }}
           className="min-h-16 w-full max-w-md items-center justify-center rounded-control bg-primate-yellow"
         >
@@ -143,10 +144,13 @@ export function RunnerView({ onExit }: { onExit: () => void }) {
 
         {/* Controles */}
         <View className="mt-auto gap-3">
-          {action && (
+          {action && status === 'running' && (
             <Pressable
               accessibilityRole="button"
-              onPress={() => signalCue(done(now()))}
+              onPress={() => {
+                const t = now();
+                emit(done(t, run.clock.stepIndex), t);
+              }}
               className="min-h-20 items-center justify-center rounded-control bg-primate-yellow active:bg-primate-yellow-hover"
             >
               <Text className="font-display text-2xl font-extrabold text-primate-on-yellow">{action}</Text>
@@ -187,7 +191,8 @@ export function RunnerView({ onExit }: { onExit: () => void }) {
         confirmLabel="Saltar bloque"
         onConfirm={() => {
           setConfirm(null);
-          signalCue(skipBlock(now()));
+          const t = now();
+          emit(skipBlock(t), t);
         }}
         onCancel={() => setConfirm(null)}
       />
@@ -199,8 +204,8 @@ export function RunnerView({ onExit }: { onExit: () => void }) {
         danger
         onConfirm={() => {
           setConfirm(null);
-          exit();
           onExit();
+          exit();
         }}
         onCancel={() => setConfirm(null)}
       />

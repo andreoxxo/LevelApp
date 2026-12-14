@@ -81,6 +81,35 @@ describe('runStore', () => {
     expect(b.getState().run?.timeline.steps.length).toBe(setup.timeline.steps.length);
   });
 
+  it('un segundo toque sobre un paso que ya cambió se ignora (doble toque)', () => {
+    const store = createRunStore(memoryStorage());
+    store.getState().start(setup, T0);
+    store.getState().done(T0 + 12_000); // termina movilidad (paso 1) → transición
+    const at = store.getState().run!.clock.stepIndex;
+    expect(store.getState().done(T0 + 12_100, at - 1)).toBeNull();
+    expect(store.getState().run!.clock.stepIndex).toBe(at);
+    expect(store.getState().done(T0 + 12_800, at)).not.toBeNull();
+    expect(store.getState().run!.clock.stepIndex).toBe(at + 1);
+  });
+
+  it('ignora el toque si el paso empezó hace menos de 600 ms (doble toque tras repintar)', () => {
+    const store = createRunStore(memoryStorage());
+    store.getState().start(setup, T0);
+    store.getState().done(T0 + 12_000);
+    const at = store.getState().run!.clock.stepIndex;
+    expect(store.getState().done(T0 + 12_300, at)).toBeNull();
+    expect(store.getState().run!.clock.stepIndex).toBe(at);
+    expect(store.getState().done(T0 + 12_700, at)).not.toBeNull();
+  });
+
+  it('un estado guardado con otra versión se descarta', async () => {
+    const storage = memoryStorage();
+    storage.setItem('primate-run', JSON.stringify({ state: { run: { slug: 'viejo' } }, version: 0 }));
+    const store = createRunStore(storage);
+    await store.persist.rehydrate();
+    expect(store.getState().run).toBeNull();
+  });
+
   it('Salir borra la ejecución', () => {
     const store = createRunStore(memoryStorage());
     store.getState().start(setup, T0);

@@ -4,7 +4,7 @@ import { AppState, Platform } from 'react-native';
 
 import { view as clockView, type ClockView } from '@/engine/clock';
 
-import { countdownBeep } from './beeps';
+import { beepClock, countdownBeep } from './beeps';
 import { signalCountdown, signalCue } from './sounds';
 import { useRunStore, type RunCue } from './store';
 
@@ -20,7 +20,7 @@ export function useRunLoop() {
   const tick = useRunStore((s) => s.tick);
   const [now, setNow] = useState(() => Date.now());
   const [flashAt, setFlashAt] = useState<number | null>(null);
-  const prevRemaining = useRef<{ stepIndex: number; ms: number | null } | null>(null);
+  const prevBeep = useRef<{ key: string; ms: number | null } | null>(null);
 
   const emit = (cue: RunCue, at: number) => {
     if (!cue) return;
@@ -50,19 +50,23 @@ export function useRunLoop() {
 
   const v: ClockView | null = run ? clockView(run.timeline, run.clock, now) : null;
 
-  // Pitidos 3-2-1 al cruzar cada segundo antes de un trabajo (no al volver de segundo plano).
+  // Pitidos 3-2-1 al cruzar cada segundo antes de un trabajo, y aviso de inicio en cada minuto
+  // de Death By (un solo paso para el motor). El umbral de countdownBeep evita pitar en ráfaga
+  // al volver de segundo plano.
   useEffect(() => {
     if (!run || !v || run.clock.status !== 'running') {
-      prevRemaining.current = null;
+      prevBeep.current = null;
       return;
     }
-    const prev = prevRemaining.current;
-    const same = prev && prev.stepIndex === run.clock.stepIndex ? prev.ms : null;
-    if (countdownBeep(same, v.stepRemainingMs, v.step, v.next)) signalCountdown();
-    prevRemaining.current = { stepIndex: run.clock.stepIndex, ms: v.stepRemainingMs };
+    const current = beepClock(v, run.clock.stepIndex);
+    const prev = prevBeep.current;
+    if (prev && prev.key !== current.key && v.step?.deathBy && prev.key.startsWith(`${run.clock.stepIndex}:`)) emit('start', now);
+    const same = prev && prev.key === current.key ? prev.ms : null;
+    if (countdownBeep(same, current.remainingMs, current.beforeWork)) signalCountdown();
+    prevBeep.current = { key: current.key, ms: current.remainingMs };
   });
 
-  return { run, view: v, now, flashing: flashAt !== null && now - flashAt < 450 };
+  return { run, view: v, now, emit, flashing: flashAt !== null && now - flashAt < 450 };
 }
 
 /**
@@ -73,20 +77,29 @@ export function useKeepAwakeWhile(active: boolean) {
   const [ok, setOk] = useState(true);
   useEffect(() => {
     if (!active) return;
+    let cancelled = false;
+    let held = false;
+    const release = () => {
+      if (!held) return;
+      held = false;
+      void deactivateKeepAwake(KEEP_AWAKE_TAG).catch(() => {});
+    };
     const acquire = () =>
       activateKeepAwakeAsync(KEEP_AWAKE_TAG)
-        .then(() => setOk(true))
-        .catch(() => setOk(false));
+        .then(() => {
+          held = true;
+          // Si la pantalla se desmontó mientras llegaba el Wake Lock, soltarlo ya.
+          if (cancelled) release();
+          else setOk(true);
+        })
+        .catch(() => !cancelled && setOk(false));
     void acquire();
     const onVisible = () => typeof document !== 'undefined' && document.visibilityState === 'visible' && void acquire();
     if (Platform.OS === 'web' && typeof document !== 'undefined') document.addEventListener('visibilitychange', onVisible);
     return () => {
+      cancelled = true;
       if (Platform.OS === 'web' && typeof document !== 'undefined') document.removeEventListener('visibilitychange', onVisible);
-      try {
-        void deactivateKeepAwake(KEEP_AWAKE_TAG).catch(() => {});
-      } catch {
-        // Sin Wake Lock activo: nada que soltar.
-      }
+      release();
     };
   }, [active]);
   return ok;
